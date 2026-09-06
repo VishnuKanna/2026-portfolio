@@ -475,6 +475,86 @@
     background: var(--bg);
   }
 
+  /* PROJECTS */
+  #projects { background: var(--bg); }
+  .project-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.8rem; }
+  .project-card {
+    background: #fff;
+    border: 1.5px solid var(--border);
+    padding: 2rem;
+    position: relative; overflow: hidden;
+    opacity: 0; transform: translateY(30px);
+    transition: all 0.6s ease;
+    border-radius: 4px;
+    display: flex; flex-direction: column;
+  }
+  .project-card::before {
+    content: '';
+    position: absolute; top: 0; left: 0;
+    width: 3px; height: 0%;
+    background: var(--orange);
+    transition: height 0.6s ease;
+  }
+  .project-card.visible { opacity: 1; transform: translateY(0); }
+  .project-card.visible::before { height: 100%; }
+  .project-card:hover { border-color: rgba(232,93,4,0.4); box-shadow: var(--glow); transform: translateY(-3px); }
+  .project-meta {
+    display: flex; justify-content: space-between; align-items: flex-start;
+    flex-wrap: wrap; gap: 0.5rem; margin-bottom: 0.4rem;
+  }
+  .project-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.3rem; color: var(--dark);
+  }
+  .project-period {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.65rem; color: var(--orange);
+    letter-spacing: 0.1em;
+    background: rgba(232,93,4,0.08);
+    padding: 0.25rem 0.7rem;
+    border: 1px solid var(--border);
+    border-radius: 2px;
+    align-self: flex-start;
+    white-space: nowrap;
+  }
+  .project-client {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.74rem; color: var(--mid);
+    margin-bottom: 0.9rem; letter-spacing: 0.06em;
+    font-weight: 600;
+  }
+  .project-client .via { color: var(--muted); font-size: 0.68rem; font-weight: 400; }
+  .project-desc { font-size: 0.85rem; color: var(--muted); line-height: 1.75; margin-bottom: 1rem; }
+  .project-arch {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.68rem; color: var(--mid);
+    background: var(--bg);
+    border: 1px dashed var(--border);
+    padding: 0.5rem 0.8rem;
+    border-radius: 2px;
+    margin-bottom: 1rem;
+    line-height: 1.6;
+  }
+  .project-points { list-style: none; margin-bottom: 1rem; }
+  .project-points li {
+    font-size: 0.83rem; color: var(--muted);
+    padding: 0.3rem 0; padding-left: 1.2rem;
+    position: relative; line-height: 1.65;
+  }
+  .project-points li::before {
+    content: '▸';
+    position: absolute; left: 0;
+    color: var(--orange); font-size: 0.68rem;
+  }
+  .project-stack { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: auto; }
+  .project-badge {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.6rem; color: var(--muted);
+    border: 1px solid var(--border);
+    padding: 0.2rem 0.6rem; border-radius: 2px;
+    background: var(--bg);
+  }
+
   /* ACHIEVEMENTS */
   #achievements { background: var(--bg); }
   .ach-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
@@ -598,6 +678,7 @@
     .section-wrapper { padding: 4rem 1.5rem; }
     .about-grid { grid-template-columns: 1fr; gap: 2.5rem; }
     .skills-grid { grid-template-columns: 1fr 1fr; }
+    .project-grid { grid-template-columns: 1fr; }
     .ach-grid { grid-template-columns: 1fr 1fr; }
     footer { padding: 1.5rem; flex-direction: column; gap: 0.5rem; }
     .hero-stats { gap: 1.5rem; }
@@ -621,6 +702,7 @@
     <li><a href="#about">About</a></li>
     <li><a href="#skills">Skills</a></li>
     <li><a href="#experience">Experience</a></li>
+    <li><a href="#projects">Projects</a></li>
     <li><a href="#achievements">Impact</a></li>
     <li><a href="#contact">Contact</a></li>
   </ul>
@@ -635,7 +717,7 @@
         <span class="first">Vishnu Kanna</span>
         <span class="last">J.</span>
       </h1>
-      <p class="hero-role">Manager & Senior Software Engineer<span class="cursor-blink"> _</span></p>
+      <p class="hero-role">Senior Software Engineer<span class="cursor-blink"> _</span></p>
       <p class="hero-desc">
         Building scalable, high-performance systems in banking and payments for 6.5+ years.
         Specializing in Java, Spring Boot, microservices, and cloud-native architectures.
@@ -670,7 +752,7 @@
     <div class="divider"></div>
     <div class="about-grid">
       <div class="about-text">
-        <p>I'm a <strong>Senior Software Engineer and Team Manager</strong> with 6.5+ years of experience delivering mission-critical systems across banking, payments, and fintech domains. Currently leading teams at <strong>Visa (via Capco Technologies)</strong>.</p>
+        <p>I'm a <strong>Senior Software Engineer</strong> with 6.5+ years of experience delivering mission-critical systems across banking, payments, and fintech domains. Currently building the <strong>Visa Payments Platform (via Capco Technologies)</strong>.</p>
         <p>My expertise spans <strong>Java, Spring Boot, and microservices architecture</strong>, with deep hands-on experience in API platforms, SDK development, and cloud-native applications. I've shipped production systems for <strong>Goldman Sachs, Morgan Stanley, Visa, and Flipkart</strong>.</p>
         <p>I believe great software is built at the intersection of <strong>clean architecture, rigorous testing, and collaborative delivery</strong> — and I bring that philosophy to every engagement.</p>
         <div class="domain-chips">
@@ -690,7 +772,7 @@
           <div><span class="t-prompt">$</span> <span class="t-key">cat</span> <span style="color:#ccc">profile.json</span></div>
           <div class="t-muted">{</div>
           <div>&nbsp;&nbsp;<span class="t-key">"name"</span>: <span class="t-str">"Vishnu Kanna J"</span>,</div>
-          <div>&nbsp;&nbsp;<span class="t-key">"role"</span>: <span class="t-str">"Manager & Sr. SWE"</span>,</div>
+          <div>&nbsp;&nbsp;<span class="t-key">"role"</span>: <span class="t-str">"Senior Software Engineer"</span>,</div>
           <div>&nbsp;&nbsp;<span class="t-key">"location"</span>: <span class="t-str">"Bengaluru, IN"</span>,</div>
           <div>&nbsp;&nbsp;<span class="t-key">"experience"</span>: <span class="t-str">"6.5+ years"</span>,</div>
           <div>&nbsp;&nbsp;<span class="t-key">"current"</span>: <span class="t-str">"Visa @ Capco"</span>,</div>
@@ -712,12 +794,15 @@
     <h2 class="section-title">Technical<br><em>Arsenal</em></h2>
     <div class="divider"></div>
     <div class="skills-grid">
-      <div class="skill-card"><div class="skill-cat">Core Languages & Frameworks</div><div class="skill-list"><span class="skill-tag">Java 8/11</span><span class="skill-tag">Spring Boot</span><span class="skill-tag">Microservices</span><span class="skill-tag">RESTful APIs</span><span class="skill-tag">HTML</span><span class="skill-tag">JavaScript</span><span class="skill-tag">CSS</span></div></div>
-      <div class="skill-card"><div class="skill-cat">Databases</div><div class="skill-list"><span class="skill-tag">MySQL</span><span class="skill-tag">Oracle</span><span class="skill-tag">IBM DB2</span><span class="skill-tag">NoSQL</span><span class="skill-tag">Kafka</span></div></div>
-      <div class="skill-card"><div class="skill-cat">DevOps & Cloud</div><div class="skill-list"><span class="skill-tag">Docker</span><span class="skill-tag">Kubernetes</span><span class="skill-tag">Jenkins</span><span class="skill-tag">CI/CD</span><span class="skill-tag">Git</span><span class="skill-tag">Maven</span><span class="skill-tag">Gradle</span></div></div>
+      <div class="skill-card"><div class="skill-cat">Core Languages & Frameworks</div><div class="skill-list"><span class="skill-tag">Java 8/11/17</span><span class="skill-tag">Spring Boot</span><span class="skill-tag">Spring Cloud</span><span class="skill-tag">Spring Security</span><span class="skill-tag">Microservices</span><span class="skill-tag">HTML</span><span class="skill-tag">JavaScript</span><span class="skill-tag">CSS</span></div></div>
+      <div class="skill-card"><div class="skill-cat">API Development & Security</div><div class="skill-list"><span class="skill-tag">REST APIs</span><span class="skill-tag">OpenAPI / Swagger</span><span class="skill-tag">API Lifecycle Mgmt</span><span class="skill-tag">OAuth 2.0</span><span class="skill-tag">JWT</span><span class="skill-tag">Postman</span></div></div>
+      <div class="skill-card"><div class="skill-cat">Messaging & Streaming</div><div class="skill-list"><span class="skill-tag">Apache Kafka</span><span class="skill-tag">IBM MQ</span><span class="skill-tag">ZooKeeper</span></div></div>
+      <div class="skill-card"><div class="skill-cat">Databases & Caching</div><div class="skill-list"><span class="skill-tag">Oracle</span><span class="skill-tag">IBM DB2</span><span class="skill-tag">MySQL</span><span class="skill-tag">Redis</span><span class="skill-tag">NoSQL</span><span class="skill-tag">SQL</span></div></div>
+      <div class="skill-card"><div class="skill-cat">Cloud & DevOps</div><div class="skill-list"><span class="skill-tag">AWS</span><span class="skill-tag">Docker</span><span class="skill-tag">Kubernetes</span><span class="skill-tag">Jenkins</span><span class="skill-tag">CI/CD</span><span class="skill-tag">Git</span><span class="skill-tag">Maven</span><span class="skill-tag">Gradle</span></div></div>
       <div class="skill-card"><div class="skill-cat">Monitoring & Observability</div><div class="skill-list"><span class="skill-tag">Prometheus</span><span class="skill-tag">Grafana</span><span class="skill-tag">Splunk</span></div></div>
-      <div class="skill-card"><div class="skill-cat">AI & Tools</div><div class="skill-list"><span class="skill-tag">Claude AI</span><span class="skill-tag">GitHub Copilot</span><span class="skill-tag">R2D2 Agent</span><span class="skill-tag">IntelliJ</span><span class="skill-tag">Eclipse</span></div></div>
-      <div class="skill-card"><div class="skill-cat">Testing & Methodology</div><div class="skill-list"><span class="skill-tag">JUnit</span><span class="skill-tag">JMeter</span><span class="skill-tag">E2E Testing</span><span class="skill-tag">Scrum</span><span class="skill-tag">Kanban</span><span class="skill-tag">System Design</span></div></div>
+      <div class="skill-card"><div class="skill-cat">AI & Tools</div><div class="skill-list"><span class="skill-tag">Claude AI</span><span class="skill-tag">GitHub Copilot</span><span class="skill-tag">IntelliJ</span><span class="skill-tag">Eclipse</span></div></div>
+      <div class="skill-card"><div class="skill-cat">Testing & Methodology</div><div class="skill-list"><span class="skill-tag">JUnit</span><span class="skill-tag">JMeter</span><span class="skill-tag">E2E Testing</span><span class="skill-tag">Scrum</span><span class="skill-tag">Kanban</span><span class="skill-tag">System Design (HLD/LLD)</span></div></div>
+      <div class="skill-card"><div class="skill-cat">Domain Expertise</div><div class="skill-list"><span class="skill-tag">Banking</span><span class="skill-tag">Payments</span><span class="skill-tag">FinTech</span><span class="skill-tag">API Platforms</span><span class="skill-tag">SDK Systems</span></div></div>
     </div>
   </div>
 </section>
@@ -731,24 +816,15 @@
     <div class="timeline">
       <div class="timeline-item">
         <div class="timeline-dot"></div>
-        <div class="tl-meta"><span class="tl-role">Manager</span><span class="tl-period">Sep 2025 — Present</span></div>
+        <div class="tl-meta"><span class="tl-role">Senior Software Engineer</span><span class="tl-period">Mar 2025 — Present</span></div>
         <div class="tl-company">Visa — Payments Domain <span class="via">via Capco Technologies</span></div>
         <ul class="tl-points">
-          <li>Leading a team of 2 engineers as primary POC for task allocation, technical guidance, and delivery tracking.</li>
-          <li>Managing performance through regular reviews, feedback cycles, and appraisal contributions.</li>
-          <li>Overseeing end-to-end delivery from requirement analysis to production releases.</li>
+          <li>Architected and built a scalable SDK Platform enabling partner banks and enterprise clients to integrate Visa payment capabilities into their applications, reducing integration time-to-market.</li>
+          <li>Contributed to Visa Digital Experience (VDEX), consolidating multiple onboarding workflows into a unified enterprise API platform with a standardized backend integration layer.</li>
+          <li>Designed secure, high-performance REST APIs — documented and tested via OpenAPI/Swagger — using Spring Cloud, Kafka-based event-driven microservices, and OAuth 2.0/JWT-secured endpoints.</li>
+          <li>Serving as a technical point of contact, providing technical guidance, code reviews and delivery tracking, while overseeing end-to-end delivery from requirement analysis to production releases.</li>
         </ul>
-      </div>
-      <div class="timeline-item">
-        <div class="timeline-dot"></div>
-        <div class="tl-meta"><span class="tl-role">Senior Software Engineer</span><span class="tl-period">Mar 2025 — Sep 2025</span></div>
-        <div class="tl-company">Visa — Payments Domain <span class="via">via Capco Technologies</span></div>
-        <ul class="tl-points">
-          <li>Built a scalable SDK platform enabling partner banks to develop custom digital payment applications, reducing integration time-to-market.</li>
-          <li>Contributed to Visa Digital Experience (VDEX), a unified platform aggregating multiple SDKs for seamless client onboarding.</li>
-          <li>Designed secure, high-performance RESTful APIs and implemented CI/CD pipelines with Jenkins.</li>
-        </ul>
-        <div class="tl-stack"><span class="tl-badge">Java</span><span class="tl-badge">Spring Boot</span><span class="tl-badge">SDK</span><span class="tl-badge">Jenkins</span><span class="tl-badge">REST APIs</span></div>
+        <div class="tl-stack"><span class="tl-badge">Java 17</span><span class="tl-badge">Spring Boot</span><span class="tl-badge">Spring Cloud</span><span class="tl-badge">Kafka</span><span class="tl-badge">Redis</span><span class="tl-badge">OAuth 2.0 / JWT</span><span class="tl-badge">Docker</span><span class="tl-badge">Kubernetes</span><span class="tl-badge">Jenkins</span></div>
       </div>
       <div class="timeline-item">
         <div class="timeline-dot"></div>
@@ -795,10 +871,95 @@
   </div>
 </section>
 
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="section-wrapper">
+    <p class="section-label">04 / Projects</p>
+    <h2 class="section-title">Flagship<br><em>Builds</em></h2>
+    <div class="divider"></div>
+    <div class="project-grid">
+
+      <div class="project-card">
+        <div class="project-meta">
+          <div class="project-title">SDK Platform & Visa Digital Experience (VDEX)</div>
+          <div class="project-period">Mar 2025 — Present</div>
+        </div>
+        <div class="project-client">Visa <span class="via">via Capco Technologies</span></div>
+        <p class="project-desc">Architected and developed reusable SDK Platform components that let partner banks and enterprise clients integrate Visa payment capabilities directly into their own applications. Contributed to VDEX, consolidating multiple onboarding workflows into one unified enterprise API platform with a standardized backend integration layer — cutting integration time-to-market for partner banks.</p>
+        <ul class="project-points">
+          <li>Secure, high-performance REST APIs documented and tested with OpenAPI/Swagger</li>
+          <li>Spring Cloud microservices with Kafka-based event-driven communication</li>
+          <li>OAuth 2.0 / JWT-secured API endpoints across the platform</li>
+          <li>Redis caching for distributed, performance-critical components</li>
+          <li>Dockerized, Kubernetes-deployed, with Jenkins CI/CD pipelines</li>
+        </ul>
+        <div class="project-stack">
+          <span class="project-badge">Java 17</span><span class="project-badge">Spring Boot</span><span class="project-badge">Spring Cloud</span><span class="project-badge">Kafka</span><span class="project-badge">Redis</span><span class="project-badge">Docker</span><span class="project-badge">Kubernetes</span><span class="project-badge">AWS</span>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <div class="project-meta">
+          <div class="project-title">CredVault — Enterprise Credential Migration</div>
+          <div class="project-period">Sep 2024 — Feb 2025</div>
+        </div>
+        <div class="project-client">Goldman Sachs <span class="via">via NTT Data</span></div>
+        <p class="project-desc">Built backend services and validation logic to migrate enterprise credentials into CredVault within Goldman Sachs' banking environment, with a strong emphasis on data integrity, security and regulatory compliance across every step of the migration.</p>
+        <ul class="project-points">
+          <li>REST APIs and validation services documented via OpenAPI/Swagger</li>
+          <li>Backend validation logic built for a compliance-heavy banking environment</li>
+          <li>Production troubleshooting and issue resolution across environments</li>
+        </ul>
+        <div class="project-stack">
+          <span class="project-badge">Java 17</span><span class="project-badge">Spring Boot</span><span class="project-badge">Oracle</span><span class="project-badge">Jenkins</span>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <div class="project-meta">
+          <div class="project-title">Mainframe → IBM DB2 Migration Platform</div>
+          <div class="project-period">Mar 2023 — Sep 2024</div>
+        </div>
+        <div class="project-client">Morgan Stanley <span class="via">via Wissen Technology</span></div>
+        <p class="project-desc">Built a 3-application migration platform from scratch to move ~70 million records from Mainframe systems to IBM DB2 — spanning message-driven data processing, automated validation & reconciliation, and API-based orchestration of the whole workflow.</p>
+        <div class="project-arch">Mainframe → IBM MQ → Java/Spring Boot → IBM DB2</div>
+        <ul class="project-points">
+          <li>Automated validation & reconciliation app comparing Mainframe FCP data vs. DB2 — ~70% more efficient than the previous manual process</li>
+          <li>REST API/gateway app orchestrating validation runs, comparisons and reconciliation reports</li>
+          <li>Improved API response time from 233ms to 35ms — a ~20% system performance gain</li>
+          <li>Monitored with Prometheus & Grafana; containerized with Docker</li>
+        </ul>
+        <div class="project-stack">
+          <span class="project-badge">Java 8</span><span class="project-badge">Spring Boot</span><span class="project-badge">IBM MQ</span><span class="project-badge">IBM DB2</span><span class="project-badge">Docker</span><span class="project-badge">Jenkins</span><span class="project-badge">Prometheus</span><span class="project-badge">Grafana</span>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <div class="project-meta">
+          <div class="project-title">Big Billion Days — Fraud Detection Platform</div>
+          <div class="project-period">Jun 2022 — Feb 2023</div>
+        </div>
+        <div class="project-client">Flipkart <span class="via">via Wissen Technology</span></div>
+        <p class="project-desc">Worked on Commit Manager and TC, Java/Spring Boot microservices powering fraud detection for Flipkart's Big Billion Days sale, and contributed to migrating those services from physical servers to Kubernetes as part of the move to Flipkart Cloud Platform (FCP).</p>
+        <ul class="project-points">
+          <li>Backend API development and feature implementation for the fraud-detection platform</li>
+          <li>Migrated microservices to Kubernetes (K8s) on Flipkart Cloud Platform</li>
+          <li>~15% system performance improvement during high-traffic BBD periods</li>
+          <li>API and feature testing via Postman; validated data through cloud database access</li>
+        </ul>
+        <div class="project-stack">
+          <span class="project-badge">Java</span><span class="project-badge">Spring Boot</span><span class="project-badge">Kafka</span><span class="project-badge">ZooKeeper</span><span class="project-badge">Kubernetes</span><span class="project-badge">Postman</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
 <!-- ACHIEVEMENTS -->
 <section id="achievements">
   <div class="section-wrapper">
-    <p class="section-label">04 / Impact</p>
+    <p class="section-label">05 / Impact</p>
     <h2 class="section-title">Numbers That<br><em>Matter</em></h2>
     <div class="divider"></div>
     <div class="ach-grid">
@@ -895,7 +1056,7 @@ window.addEventListener('scroll', () => {
   document.getElementById('scrollProgress').style.height = pct + '%';
 });
 
-const observables = document.querySelectorAll('.section-label,.section-title,.divider,.about-text p,.chip,.terminal,.skill-card,.timeline-item,.ach-card,.contact-intro,.contact-title,.contact-sub,.contact-links');
+const observables = document.querySelectorAll('.section-label,.section-title,.divider,.about-text p,.chip,.terminal,.skill-card,.timeline-item,.project-card,.ach-card,.contact-intro,.contact-title,.contact-sub,.contact-links');
 const io = new IntersectionObserver(entries => {
   entries.forEach(entry => {
     if (entry.isIntersecting) {
